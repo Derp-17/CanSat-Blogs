@@ -26,7 +26,7 @@ import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-cop
 
 // https://astro.build/config
 export default defineConfig({
-	site: "project-gilbert.pages.dev",
+	site: "https://project-gilbert.pages.dev",
 	base: "/",
 	trailingSlash: "always",
 	integrations: [
