@@ -18,6 +18,36 @@ const len = page.data.length;
 ---
 
 <MainGridLayout>
+    {page.currentPage === 1 && (
+      <section class="mission-hero">
+        <div class="eyebrow">PROJECT GILBERT / CANSAT</div>
+        <h1>Small satellite.<br/>Big ambitions.</h1>
+        <p>Follow our team’s journey through the CanSat challenge, from initial concepts and engineering to testing and mission day.</p>
+        <div class="mission-links"><a href="#mission-updates">Explore our updates ↓</a><a href="https://github.com/Derp-17/CanSat-Blogs" target="_blank" rel="noopener noreferrer">View GitHub ↗</a></div>
+      </section>
+      <section class="mission-overview card-base">
+        <h2>Our mission</h2><p>CanSat is an engineering challenge to develop a miniature satellite within the dimensions of a drinks can. This blog documents our progress, discoveries and teamwork.</p>
+        <div class="mission-stages">{["Design", "Development", "Testing", "Mission"].map((stage, i) => <div><span>0{i+1}</span>{stage}</div>)}</div>
+      </section>
+      <h2 id="mission-updates" class="updates-heading">Latest mission updates</h2>
+    )}
     <PostPage page={page}></PostPage>
     <Pagination class="mx-auto onload-animation" page={page} style={`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`}></Pagination>
 </MainGridLayout>
+<style>
+.mission-hero { position:relative; overflow:hidden; padding:clamp(1.6rem,5vw,3.5rem); border-radius:1rem; color:#f1f5ff; background:radial-gradient(ellipse at 95% 10%,#284e85 0%,transparent 55%),linear-gradient(145deg,#0b1529,#142742); border:1px solid #355174; }
+.eyebrow { color:#9bc9ff; font-size:.75rem; letter-spacing:.16em; font-weight:700; }
+h1 { font-size:clamp(2rem,5vw,3.5rem); line-height:1.08; font-weight:800; margin:1.2rem 0; letter-spacing:-.04em; }
+.mission-hero p { max-width:38rem; color:#cbd9ee; line-height:1.7; }
+.mission-links { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.5rem; }
+.mission-links a { background:#dbeafe; color:#142742; padding:.75rem 1rem; border-radius:.6rem; font-weight:700; }
+.mission-links a + a { background:transparent; color:#dbeafe; border:1px solid #7188a9; }
+.mission-overview { padding:1.5rem; margin-top:1rem; border-radius:1rem; }
+.mission-overview h2,.updates-heading { font-size:1.4rem; font-weight:700; }
+.mission-overview p { margin:.75rem 0 1.25rem; line-height:1.7; }
+.mission-stages { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
+.mission-stages div { padding:.8rem; border:1px solid var(--primary); border-radius:.6rem; font-weight:600; }
+.mission-stages span { display:block; color:var(--primary); font-size:.75rem; margin-bottom:.3rem; }
+.updates-heading { margin:1.5rem .25rem .75rem; scroll-margin-top:6rem; }
+@media(min-width:640px){.mission-stages{grid-template-columns:repeat(4,minmax(0,1fr));}}
+</style>
